@@ -204,6 +204,28 @@ point with ICP = 15; with ICP = 7 the clamp holds Vc about 0.17 V higher and the
 | frequency resolution | 2 * f_pfd / 2^16, f_pfd = 25 MHz | | 763 | | Hz | DES |
 | modulator output range y_k | order 1 / 2 / 3 | | 0..1 / -1..2 / -3..4 | | | DES |
 
+#### Closed-loop performance
+
+f_vco = 800 MHz in band 1, f_ref = 25 MHz. Jitter integrated from 12 kHz to 20 MHz (MOD, with the simulated noise of
+the VCO and the charge pump; VCO flicker noise not included). Lock: transistor-level simulation of the analog macro
+and the PFD with an ideal divider, starting at Vc = VDD - 1.75 V (SCH, no device noise).
+
+| parameter | conditions | min | typ | max | unit | source |
+|---|---|---|---|---|---|---|
+| VCO phase noise, free-running | 1 MHz offset, thermal noise | | -104 | | dBc/Hz | SCH |
+| integrated jitter, integer-N | preset 0, f_pfd = 25 MHz | | 3.0 | | ps rms | MOD |
+| integrated jitter, integer-N | preset 1, REF_DBL, f_pfd = 50 MHz | | 1.9 | | ps rms | MOD |
+| integrated jitter, fractional-N | LOOP_A = 0x30, f_pfd = 25 MHz | | 28 | | ps rms | MOD |
+| integrated jitter, fractional-N | LOOP_A = 0x40, LOOP_B = 0x01, f_pfd = 25 / 50 MHz | | 21 / 12 | | ps rms | MOD |
+| settling to 0.4 % (default lock tolerance) | preset 0 / preset 1 | | 0.17 / 0.08 | | us | SCH |
+| settling to 0.1 % | preset 0 / preset 1 | | 0.45 / 0.16 | | us | SCH |
+| Vc ripple at lock | preset 0 / preset 1 | | 6 / 11 | | mV pk-pk | SCH |
+| static phase offset | feedback minus reference edge, preset 0 / preset 1 | | -0.12 / -0.14 | | ns | SCH |
+| supply current, analog macro and PFD | at lock, preset 0 / preset 1 | | 4.5 / 4.8 | | mA | SCH |
+
+The LOCK flag follows the frequency counter and rises two to three gate windows after the loop has settled (see
+*Frequency counter and lock detector*).
+
 #### Output channels
 
 | parameter | conditions | min | typ | max | unit | source |
@@ -258,6 +280,11 @@ frequency of each band, set by the Vc clamp.*
 
 *Figure 2. Estimated phase noise at f_vco = 800 MHz (MOD) with the pin-mode presets 0 (f_pfd = 25 MHz) and 1
 (reference doubler, f_pfd = 50 MHz), with the contribution of each noise source.*
+
+![Lock transient](images/pll_lock.png)
+
+*Figure 3. Simulated lock transient (SCH) to f_vco = 800 MHz from a 25 MHz reference with the pin-mode presets 0
+and 1: f_vco averaged over one reference period, and the VCO control node.*
 
 ## 6 Detailed description
 
@@ -731,7 +758,7 @@ The device has **no crystal oscillator** and does not support a bare crystal:
 
 ![Tile layout](images/chip.png)
 
-*Figure 3. Layout of the 1x2 tile. The fast digital macro (bottom left, mirrored) and the analog macro (bottom
+*Figure 4. Layout of the 1x2 tile. The fast digital macro (bottom left, mirrored) and the analog macro (bottom
 right) sit side by side so that the up, dn and ckv connections are short and straight; the control logic fills the
 top.*
 

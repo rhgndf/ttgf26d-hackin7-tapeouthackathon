@@ -529,6 +529,37 @@ point with ICP = 15; with ICP = 7 the clamp holds Vc about 0.17 V higher and the
 
 ![VCO tuning curves](images/vco_tuning.png)
 
+### Closed-loop simulation
+
+The complete loop was also simulated at transistor level (`analog/sim/tb_pll.py`). The simulation uses the
+schematic netlist of the analog macro (VCO, divide-by-2, charge pump, loop filter and clamps), the PFD built from
+the standard cells of the fast digital macro, and an ideal divide-by-N in place of the prescaler and the modulator.
+It starts with Vc = VDD - 1.75 V, above the target frequency, and a 25 MHz reference. With both integer-N pin-mode
+presets the loop locks f_vco to 800 MHz in band 1 (`analog/sim/plot_lock.py` draws the figure and prints the
+numbers):
+
+![closed-loop lock](images/pll_lock.png)
+
+| | preset 0: f_pfd = 25 MHz, N = 16 | preset 1: REF_DBL, f_pfd = 50 MHz, N = 8 |
+|---|---|---|
+| f_vco within 0.4 % of the target (the default lock tolerance) | after 0.17 us | after 0.08 us |
+| f_vco within 0.1 % | after 0.45 us | after 0.16 us |
+| frequency error over the last 0.25 us of the run | +9 ppm | -87 ppm |
+| ripple on the VCO control node | 6 mV peak-to-peak | 11 mV peak-to-peak |
+| static phase offset (feedback edge minus reference edge) | -0.12 ns | -0.14 ns |
+| supply current (analog macro and PFD) | 4.5 mA | 4.8 mA |
+
+* The loop itself settles within a microsecond. The LOCK flag takes longer: the frequency counter needs two
+  windows inside the tolerance, so LOCK rises after two to three windows of 2^16 clk cycles (2.6 ms each at
+  25 MHz) with the reset value GATE = 6.
+* A type-2 loop like this one has no frequency error once it has settled. The remaining error is the slow end of
+  the settling (set by the zero of R1 and C1), still visible because the runs are short.
+* The **static phase offset** comes from the charge pump: its up and down currents are not exactly equal while
+  both are on (the 0.4 ns PFD overlap). The loop settles where the charge per period adds up to zero, which takes
+  a small phase offset. It does not change the frequency.
+* The ripple on Vc repeats at f_pfd and causes the **reference spurs**.
+* This simulation has no device noise; the jitter estimate is in *Loop bandwidth and jitter* above.
+
 ## Layout
 
 ![tile layout](images/chip.png)
