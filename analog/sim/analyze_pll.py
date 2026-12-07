@@ -22,14 +22,10 @@ bad = np.where(np.abs(fs/ftarget - 1) > 1e-3)[0]
 tlock = ts[bad[-1]] if len(bad) else ts[0]
 locked = tm > tlock + settle
 rc = crossings(t, ref, vdd/2); fc = crossings(t, fb, vdd/2)
-# static phase error between ref and fb edges (last 50)
-k = min(len(rc), len(fc))
-pe = []
-for x in fc[-60:]:
-    j = np.argmin(np.abs(rc - x)); pe.append(x - rc[j])
-pe = np.array(pe)
+# static phase error between ref and fb edges (locked part)
+pe = np.array([x - rc[np.argmin(np.abs(rc - x))] for x in fc[fc > tlock + settle]])
 print(f"target {ftarget/1e6:.3f} MHz, lock time {tlock*1e6:.2f} us")
-if locked.sum() > 100:
+if locked.sum() > 50:
     pl = per[locked]
     print(f"locked: mean f {1/pl.mean()/1e6:.4f} MHz  (err {((1/pl.mean())/ftarget-1)*1e6:.1f} ppm)")
     print(f"  period jitter (deterministic, rms) {pl.std()*1e12:.3f} ps, pk-pk {np.ptp(pl)*1e12:.2f} ps")
