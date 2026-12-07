@@ -15,6 +15,7 @@ test/results_pll_dig.xml
 # analog simulation / layout scratch outputs
 analog/sim/*.dat
 analog/sim/tmp*.sp
+analog/sim/w_*.png
 analog/sim/log_*.txt
 analog/sim/__pycache__/
 analog/layout/__pycache__/

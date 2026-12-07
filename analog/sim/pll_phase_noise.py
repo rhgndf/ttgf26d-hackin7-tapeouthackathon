@@ -65,15 +65,18 @@ def kv_post_layout():
 
 
 def vco_noise():
-    """White-FM coefficient c (s^2/s) from pn_vco.txt: (c(a) - c(0)) / a^2, averaged over a."""
+    """White-FM coefficient c (s) from the runs in pn_vco.txt (see tb_vco_pn.py), the period
+    variance above the noise-free floor; also each scale's own estimate and the floor (s)."""
+    from tb_vco_pn import white_fm
     runs = {}
     for line in open(os.path.join(HERE, 'pn_vco.txt')):
-        m = re.search(rf'band={BAND} VDD-vc={VSG:.2f} noise=(\S+) f_vco=\s*(\S+) MHz.* c=(\S+) s', line)
+        m = re.search(rf'band={BAND} VDD-vc={VSG:.2f} noise=(\S+) f_vco=\s*(\S+) MHz cycles=\d+ '
+                      r'sigma_period=\s*(\S+) fs', line)
         if m:
-            runs[float(m[1])] = (float(m[2]) * 1e6, float(m[3]))
-    f0, floor = runs.pop(0.0)
-    cs = {a: (c - floor) / a ** 2 for a, (_, c) in runs.items()}
-    return f0, np.mean(list(cs.values())), cs, floor
+            runs[float(m[1])] = (float(m[2]) * 1e6, float(m[3]) * 1e-15)
+    f0, c = white_fm(runs)
+    cs = {a: white_fm({0.0: runs[0.0], a: runs[a]})[1] for a in runs if a}
+    return f0, c, cs, runs[0.0][1]
 
 
 def cp_noise(code, vsg=2.0):
@@ -208,7 +211,7 @@ if __name__ == '__main__':
     f0, c_vco, cs, floor = vco_noise()
     print(f'Kv = {kv / 1e6:.0f} MHz/V at {FVCO / 1e6:.0f} MHz (band {BAND}, post-layout)')
     print(f'VCO: f0 = {f0 / 1e6:.1f} MHz, c = {c_vco:.3e} s (noise scale -> c: '
-          + ', '.join(f'{a:g}: {c:.3e}' for a, c in cs.items()) + f'; numerical floor {floor:.1e})')
+          + ', '.join(f'{a:g}: {c:.3e}' for a, c in cs.items()) + f'; noise-free period spread {floor * 1e15:.0f} fs)')
     print(f'  free-running L(1 MHz) = {10 * np.log10(FVCO ** 2 * c_vco / 1e12):.1f} dBc/Hz at 800 MHz')
     s_cp = {code: cp_noise(code) for code in range(16)}
     rows, cases = [], {}
@@ -228,6 +231,6 @@ if __name__ == '__main__':
                             f'total {tj * 1e12:5.2f} ps  ({parts})')
                 cases[(fpfd, frac, label[:6])] = (s, L, fc, pm, tj)
     print('\n'.join(rows))
-    p0, best = cases[(FREF, False, 'preset')], cases[(2 * FREF, False, 'best')]
+    p0, p1 = cases[(FREF, False, 'preset')], cases[(2 * FREF, False, 'preset')]
     plot([(f'integer-N, f_pfd 25 MHz, pin-mode preset 0\n{setting_name(p0[0])}', *p0[1:]),
-          (f'integer-N, f_pfd 50 MHz (REF_DBL), best setting\n{setting_name(best[0])}', *best[1:])], c_vco)
+          (f'integer-N, f_pfd 50 MHz (REF_DBL), pin-mode preset 1\n{setting_name(p1[0])}', *p1[1:])], c_vco)

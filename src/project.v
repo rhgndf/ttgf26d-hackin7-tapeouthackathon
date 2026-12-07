@@ -126,10 +126,10 @@ module tt_um_hackin7_tapeouthackathon (
   reg [7:0] preset;
   always @*
     case (uio_in[3:2])
-      2'd0:    preset = {1'b1, 3'd3, 4'd4};    // 18-35 MHz: R1 40k, 12.5 uA
-      2'd1:    preset = {1'b1, 3'd1, 4'd11};   // 35-50 MHz: R1 10k, 80 uA
-      2'd2:    preset = {1'b1, 3'd3, 4'd6};    //  8-18 MHz: R1 40k, 17.5 uA
-      default: preset = {1'b1, 3'd4, 4'd2};    //  4-8  MHz: R1 80k, 7.5 uA
+      2'd0:    preset = {1'b1, 3'd1, 4'd11};   // 18-35 MHz: R1 10k, 80 uA
+      2'd1:    preset = {1'b1, 3'd0, 4'd15};   // 35-50 MHz: R1 5k, 160 uA
+      2'd2:    preset = {1'b1, 3'd3, 4'd7};    //  8-18 MHz: R1 40k, 20 uA
+      default: preset = {1'b1, 3'd4, 4'd3};    //  4-8  MHz: R1 80k, 10 uA
     endcase
 
   // Pin mode (I2C_MODE = 0): CTRL, LOOP_A/B, CFG2, CLKCTL and the channel settings
@@ -150,7 +150,7 @@ module tt_um_hackin7_tapeouthackathon (
       ctrl    <= 6'h01;
       nint    <= 8'd16;
       frac    <= 16'd0;
-      loop_a  <= 8'hB4;           // preset 0: R3_BYP = 1, R1 40k, ICP 4 (12.5 uA)
+      loop_a  <= 8'h9B;           // preset 0: R3_BYP = 1, R1 10k, ICP 11 (80 uA)
       loop_b  <= 6'h00;
       gate    <= 3'd6;            // 2^16 clk cycles
       tol     <= 8'd4;

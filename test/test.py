@@ -42,7 +42,7 @@ def loop_b(dual=0, cp_offset=0, pfd_dly=0, clamp_dis=0):
 
 
 # pin-mode loop presets (uio[3:2]) = LOOP_A values; preset 0 is also the reset value
-PRESET = {0: loop_a(4, 3), 1: loop_a(11, 1), 2: loop_a(6, 3), 3: loop_a(2, 4)}
+PRESET = {0: loop_a(11, 1), 1: loop_a(15, 0), 2: loop_a(7, 3), 3: loop_a(3, 4)}
 
 
 def model_params():

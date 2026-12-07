@@ -262,18 +262,18 @@ useful for open-loop experiments. The loop-filter capacitors are fixed: C1 = 24 
 proportional to Icp * Kv / N_tot = Icp * (Kv / f_vco) * f_pfd, and Kv / f_vco is nearly the same in every band
 (about 0.75 / V), so the best setting depends mainly on f_pfd, not on f_vco. `analog/sim/loop_model.py` prints the
 loop bandwidth, phase margin and closed-loop **peaking** of any setting, for example
-`python3 loop_model.py 0xB4 0x00 25` for LOOP_A = 0xB4, LOOP_B = 0 at f_pfd = 25 MHz. In pin mode, uio[3:2]
+`python3 loop_model.py 0x9B 0x00 25` for LOOP_A = 0x9B, LOOP_B = 0 at f_pfd = 25 MHz. In pin mode, uio[3:2]
 selects one of four presets for a range of f_pfd (f_ref, or 2 * f_ref with REF_DBL):
 
 | uio[3:2] | f_pfd | setting | LOOP_A | loop bandwidth | phase margin |
 |---|---|---|---|---|---|
-| 0 | 17.5-35 MHz (25 MHz clk) | R1 40 kOhm, Icp 12.5 uA, R3 bypassed | 0xB4 | 1.0-1.8 MHz | 51-57 deg |
-| 1 | 35-50 MHz (REF_DBL with 25 MHz) | R1 10 kOhm, Icp 80 uA, R3 bypassed | 0x9B | 3.3-4.5 MHz | 50-51 deg |
-| 2 | 8.5-17.5 MHz | R1 40 kOhm, Icp 17.5 uA, R3 bypassed | 0xB6 | 0.7-1.3 MHz | 51-52 deg |
-| 3 | 4-8.5 MHz | R1 80 kOhm, Icp 7.5 uA, R3 bypassed | 0xC2 | 0.3-0.6 MHz | 53-54 deg |
+| 0 | 17.5-35 MHz (25 MHz clk) | R1 10 kOhm, Icp 80 uA, R3 bypassed | 0x9B | 1.7-3.3 MHz | 46-51 deg |
+| 1 | 35-50 MHz (REF_DBL with 25 MHz) | R1 5 kOhm, Icp 160 uA, R3 bypassed | 0x8F | 3.5-4.9 MHz | 46-49 deg |
+| 2 | 8.5-17.5 MHz | R1 40 kOhm, Icp 20 uA, R3 bypassed | 0xB7 | 0.8-1.5 MHz | 48-51 deg |
+| 3 | 4-8.5 MHz | R1 80 kOhm, Icp 10 uA, R3 bypassed | 0xC3 | 0.4-0.7 MHz | 48-51 deg |
 
 The bandwidth and phase margin are for the nominal Kv at both ends of the f_pfd range. Every preset keeps at least
-42 degrees and less than 3 dB of peaking with Kv 35 % lower or higher. The presets are the integer-N settings with
+39 degrees and at most 3.5 dB of peaking with Kv 35 % lower or higher. The presets are the integer-N settings with
 the lowest jitter in their range (`analog/sim/loop_opt.py`); the reset value of LOOP_A is preset 0.
 
 **CLAMP_DIS (overclocking).** Two **source-follower** clamps normally stop Vc, and the C1 node with it, from going
@@ -334,10 +334,30 @@ The best loop bandwidth balances the two groups. In integer-N mode there is no q
 * the thermal noise of R1 and R3,
 * the MASH-1-1-1 quantization noise in fractional-N mode,
 * a typical 25 MHz crystal oscillator module as the reference,
-* the post-layout VCO gain, Kv = 635 MHz/V at 800 MHz in band 1.
+* the post-layout VCO gain, Kv = 632 MHz/V at 800 MHz in band 1.
 
-The jitter is integrated from 12 kHz to 20 MHz at f_vco = 800 MHz. The results and a phase-noise plot will be
-added here once the VCO noise simulation is finished.
+The jitter is integrated from 12 kHz to 20 MHz at f_vco = 800 MHz:
+
+| mode | f_pfd | loop setting | loop bandwidth | phase margin | jitter (rms) |
+|---|---|---|---|---|---|
+| integer-N | 25 MHz | pin-mode preset 0 (LOOP_A = 0x9B) | 2.5 MHz | 49 deg | 3.0 ps |
+| integer-N | 50 MHz (REF_DBL) | pin-mode preset 1 (LOOP_A = 0x8F) | 5.1 MHz | 48 deg | 1.9 ps |
+| fractional-N | 25 MHz | LOOP_A = 0x30 | 0.34 MHz | 56 deg | 28 ps |
+| fractional-N | 25 MHz | LOOP_A = 0x40, LOOP_B = 0x01 (DUAL) | 0.34 MHz | 53 deg | 21 ps |
+| fractional-N | 50 MHz (REF_DBL) | LOOP_A = 0x40, LOOP_B = 0x01 (DUAL) | 0.61 MHz | 57 deg | 12 ps |
+
+![phase noise](images/phase_noise.png)
+
+* The free-running VCO has about -104 dBc/Hz at 1 MHz offset from 800 MHz, a typical value for a ring
+  oscillator. This is why the integer-N presets use a wide loop: the loop removes the VCO noise below its
+  bandwidth. The simulation has a numerical floor (the period varies by 1.6 ps rms even without noise), so the
+  noise is taken from the increase of the period variance with the noise switched on, at two noise levels. The two
+  levels give -108 and -104 dBc/Hz; the larger value is used.
+* In integer-N mode the VCO, the loop filter and the charge pump each add about the same amount (preset 0: 1.8,
+  1.6 and 1.7 ps).
+* In fractional-N mode the modulator's quantization noise dominates (19 of the 21 ps at f_pfd = 25 MHz), so the
+  loop has to be narrow. The wide pin-mode presets would give several hundred ps here: for fractional-N, set
+  LOOP_A (and LOOP_B) over I2C.
 
 * A phase margin of 45 to 60 degrees is the usual target. Lower values make the loop overshoot and ring after a
   frequency change, and they raise the noise near the loop bandwidth (peaking).
@@ -399,7 +419,7 @@ written or read, wrapping from 0x1F to 0x00. Reserved addresses (0x0A, 0x0B, 0x0
 | 0x01 | N_INT | R/W | 0x10 | integer part of N |
 | 0x02 | FRAC0 | R/W | 0x00 | N_FRAC[7:0] |
 | 0x03 | FRAC1 | R/W, commits | 0x00 | N_FRAC[15:8] |
-| 0x04 | LOOP_A | R/W | 0xB4 | bits3:0 ICP, bits6:4 R1SEL, bit7 R3_BYP |
+| 0x04 | LOOP_A | R/W | 0x9B | bits3:0 ICP, bits6:4 R1SEL, bit7 R3_BYP |
 | 0x05 | LOOP_B | R/W | 0x00 | bit0 DUAL, bits2:1 CP_OFFSET, bits4:3 PFD_DLY, bit5 CLAMP_DIS |
 | 0x06 | GATE | R/W | 0x06 | bits2:0 GATE, window = 2^(10+GATE) clk cycles |
 | 0x07 | TOL | R/W | 0x04 | lock tolerance: \|FCNT - 256 N\| <= 4 * TOL |

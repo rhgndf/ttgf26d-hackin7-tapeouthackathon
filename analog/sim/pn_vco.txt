@@ -1,0 +1,3 @@
+typical 27C 3.3V band=1 VDD-vc=1.75 noise=0 f_vco= 783.16 MHz cycles=296 sigma_period=1630.32 fs c_acc=3.4277e-14 s
+typical 27C 3.3V band=1 VDD-vc=1.75 noise=1 f_vco= 783.14 MHz cycles=296 sigma_period=1640.01 fs c_acc=3.3897e-14 s
+typical 27C 3.3V band=1 VDD-vc=1.75 noise=2 f_vco= 783.17 MHz cycles=296 sigma_period=1720.86 fs c_acc=3.3807e-14 s

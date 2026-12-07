@@ -17,7 +17,7 @@ T(s) = transimpedance from the charge-pump current (into vcp) to v_ctl, Kv in Hz
 tuning slope; v_ctl = Vc at DC in both modes), N_tot = f_vco / f_pfd.
 
 usage: loop_model.py                            bandwidth and phase margin of the pin-mode presets
-       loop_model.py LOOP_A LOOP_B F_PFD_MHZ     the same for one register setting, e.g. 0xB4 0 25
+       loop_model.py LOOP_A LOOP_B F_PFD_MHZ     the same for one register setting, e.g. 0x9B 0 25
 """
 import numpy as np
 
@@ -81,8 +81,8 @@ def loop(Icp, Kv, N, lf=LF, f=np.logspace(3, 9, 6000), fpfd=None):
 
 
 # pin-mode presets (src/project.v, uio[3:2]): (f_pfd range, R1SEL, R3_BYP, ICP)
-PRESETS = {0: ((17.5e6, 35e6), 3, 1, 4), 1: ((35e6, 50e6), 1, 1, 11),
-           2: ((8.5e6, 17.5e6), 3, 1, 6), 3: ((4e6, 8.5e6), 4, 1, 2)}
+PRESETS = {0: ((17.5e6, 35e6), 1, 1, 11), 1: ((35e6, 50e6), 0, 1, 15),
+           2: ((8.5e6, 17.5e6), 3, 1, 7), 3: ((4e6, 8.5e6), 4, 1, 3)}
 
 def report(Icp, setting, fpfd, tag=""):
     """Print bandwidth, phase margin and peaking at Kv / f_vco = 0.75 / V x 0.65 / 1 / 1.35."""

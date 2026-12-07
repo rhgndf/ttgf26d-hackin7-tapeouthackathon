@@ -14,15 +14,22 @@ independent ngspice `trnoise` (white, band-limited by its sample interval NT).  
 noise is not included, so the close-in (1/f^3) part of the spectrum is missing.
 
 Vc comes from an ideal source, so only the VCO's own noise is present.  The zero
-crossings of v(p0) - v(n0) give the period of each cycle; with white noise the timing
-error is a random walk whose variance grows by c per second (c = sigma_T^2 / T0), and the
-phase noise is white FM:
+crossings of v(p0) - v(n0) give the period of each cycle.  With white noise the timing
+error is a random walk whose variance grows by c per second, c = sigma_T^2 / T0 (sigma_T:
+the rms period jitter), and the phase noise is white FM:
 
     L(df) = f0^2 c / df^2        (dBc/Hz, single sideband)
 
-`noise` scales the noise amplitude (0 gives the numerical floor of the simulation, and
-two non-zero values check that sigma_T^2 grows as noise^2).  Results are appended to
-pn_vco.txt, which pll_phase_noise.py reads.
+`noise` scales the noise amplitude.  A noise-free run (noise = 0) still shows a period
+spread from the time step and the slow settling after start-up; it is the same in every run
+(same netlist, same time grid), so the noise part is the increase of the period variance
+over that floor, and it must grow as noise^2:
+
+    c = sum_a a^2 (sigma_T(a)^2 - sigma_T(0)^2) / (T0 sum_a a^4)      (least-squares fit)
+
+Each run appends a line (f_vco, sigma_T, and c_acc, the slope of the accumulated jitter,
+which the settling dominates) to pn_vco.txt, which pll_phase_noise.py reads; with noise = 0
+among the scales the fit is printed at the end.
 
 usage: tb_vco_pn.py [vsg] [band] [tstop_us] [noise ...]
 """
@@ -118,6 +125,14 @@ wrdata w.dat d
     return 1 / T0, per.std(), slope, len(per)
 
 
+def white_fm(runs):
+    """f0 and c (s) from {noise scale: (f0, sigma_T)}, which includes the noise-free run (0)."""
+    f0, s0 = runs[0.0]
+    a = np.array([k for k in runs if k])
+    dv = np.array([runs[k][1] ** 2 - s0 ** 2 for k in a])
+    return f0, (a ** 2 * dv).sum() / (a ** 4).sum() * f0
+
+
 if __name__ == '__main__':
     vsg = float(sys.argv[1]) if len(sys.argv) > 1 else 1.75
     band = int(sys.argv[2]) if len(sys.argv) > 2 else 1
@@ -127,11 +142,15 @@ if __name__ == '__main__':
     op = op_point(vsg, band, sub)
     for dev, (g, i) in op.items():
         print(f'{dev:6s} gm+gds={g * 1e3:6.3f} mS  Id={i * 1e6:7.1f} uA')
+    runs = {}
     with open(os.path.join(HERE, 'pn_vco.txt'), 'a') as log:
         for a in scales:
             f0, sp, c, n = simulate(vsg, band, tstop, a, op, sub)
-            L1M = 10 * np.log10(max(f0 ** 2 * c / a ** 2, 1e-30) / 1e12) if a else float('nan')
+            runs[a] = (f0, sp)
             line = (f'typical 27C 3.3V band={band} VDD-vc={vsg:.2f} noise={a:g} f_vco={f0 / 1e6:7.2f} MHz '
-                    f'cycles={n} sigma_period={sp * 1e15:7.2f} fs c={c:.4e} s L(1MHz)={L1M:7.2f} dBc/Hz')
+                    f'cycles={n} sigma_period={sp * 1e15:7.2f} fs c_acc={c:.4e} s')
             print(line, flush=True)
             log.write(line + '\n')
+    if 0.0 in runs and len(runs) > 1:
+        f0, c = white_fm(runs)
+        print(f'c = {c:.3e} s, L(1 MHz) = {10 * np.log10(f0 ** 2 * c / 1e12):.1f} dBc/Hz at {f0 / 1e6:.1f} MHz')

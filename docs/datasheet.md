@@ -26,6 +26,8 @@ dynamics and jitter. Silicon measurements will replace them. The source of every
   * PFD reset delay, charge-pump offset current, reference doubler
   * VCO frequency clamp that can be switched off for overclocking
 * Four **pin-selectable loop presets** for f_pfd from 4 MHz to 50 MHz
+* Estimated integrated jitter (linear model with simulated noise sources, 12 kHz to 20 MHz, see 5.3):
+  3.0 ps rms integer-N at f_pfd = 25 MHz, 1.9 ps rms with the reference doubler, about 21 ps rms fractional-N
 * **Four clock outputs**, each with:
   * an independent divider: f_vco / 2 to f_vco / 256 (divide by 2^(K+1), K = 0 to 7)
   * a programmable phase offset with a resolution of one VCO period (1.25 ns at 800 MHz)
@@ -155,8 +157,8 @@ extracted analog macro, **SCH** = transistor-level schematic simulation, **STA**
 | R3 | R3_BYP = 0 / 1 (switch) | | 20 / 0.3 | | kOhm | DES |
 | C1, C2 | MOS capacitors | | 24, 0.5 | | pF | DES |
 | C3 | 0.2 pF plus the VCO control gates; DUAL = 0 / 1 | | 0.5 / 0.35 | | pF | DES |
-| loop bandwidth | preset 0, f_pfd = 25 MHz, nominal Kv | | 1.37 | | MHz | MOD |
-| phase margin | preset 0, f_pfd = 25 MHz, nominal Kv | | 55 | | deg | MOD |
+| loop bandwidth | preset 0, f_pfd = 25 MHz, nominal Kv | | 2.4 | | MHz | MOD |
+| phase margin | preset 0, f_pfd = 25 MHz, nominal Kv | | 49 | | deg | MOD |
 
 The loop bandwidth is proportional to Icp * Kv / N_tot = Icp * (Kv / f_vco) * f_pfd. Kv / f_vco is about 0.75 / V
 in every band, so for a given loop setting the bandwidth depends on f_pfd. See 6.3.3 for the presets and
@@ -252,6 +254,11 @@ two-sample glitch filter. The device never stretches the clock.
 *Figure 1. VCO frequency versus control voltage, post-layout, typical corner. The diamonds mark the highest
 frequency of each band, set by the Vc clamp.*
 
+![Phase noise](images/phase_noise.png)
+
+*Figure 2. Estimated phase noise at f_vco = 800 MHz (MOD) with the pin-mode presets 0 (f_pfd = 25 MHz) and 1
+(reference doubler, f_pfd = 50 MHz), with the contribution of each noise source.*
+
 ## 6 Detailed description
 
 ### 6.1 Overview
@@ -330,13 +337,14 @@ and phase margin are given for the nominal Kv at both ends of the range (MOD):
 
 | PRESET | f_pfd | R1 | Icp | R3 | LOOP_A | loop bandwidth | phase margin |
 |---|---|---|---|---|---|---|---|
-| 0 | 17.5 to 35 MHz | 40 kOhm | 12.5 uA | bypassed | 0xB4 | 1.0 to 1.8 MHz | 51 to 57 deg |
-| 1 | 35 to 50 MHz | 10 kOhm | 80 uA | bypassed | 0x9B | 3.3 to 4.5 MHz | 50 to 51 deg |
-| 2 | 8.5 to 17.5 MHz | 40 kOhm | 17.5 uA | bypassed | 0xB6 | 0.7 to 1.3 MHz | 51 to 52 deg |
-| 3 | 4 to 8.5 MHz | 80 kOhm | 7.5 uA | bypassed | 0xC2 | 0.3 to 0.6 MHz | 53 to 54 deg |
+| 0 | 17.5 to 35 MHz | 10 kOhm | 80 uA | bypassed | 0x9B | 1.7 to 3.3 MHz | 46 to 51 deg |
+| 1 | 35 to 50 MHz | 5 kOhm | 160 uA | bypassed | 0x8F | 3.5 to 4.9 MHz | 46 to 49 deg |
+| 2 | 8.5 to 17.5 MHz | 40 kOhm | 20 uA | bypassed | 0xB7 | 0.8 to 1.5 MHz | 48 to 51 deg |
+| 3 | 4 to 8.5 MHz | 80 kOhm | 10 uA | bypassed | 0xC3 | 0.4 to 0.7 MHz | 48 to 51 deg |
 
-Every preset keeps at least 42 deg of phase margin and less than 3 dB of closed-loop peaking with Kv 35 % below or
-above nominal. The presets are integer-N settings; fractional-N needs a narrower loop (see 7.1).
+Every preset keeps at least 39 deg of phase margin and at most 3.5 dB of closed-loop peaking with Kv 35 % below or
+above nominal. Within these limits the presets are the settings with the lowest integer-N jitter (5.3). The presets
+are integer-N settings; fractional-N needs a narrower loop (see 7.1).
 
 #### 6.3.4 VCO, band selection, dual path and clamp
 
@@ -481,7 +489,7 @@ The device is an I2C target with the 7-bit address 0x30 | {A1, A0} (0x30 to 0x33
 | 0x01 | N_INT | R/W | 0x10 | N_INT[7:0] | | | | | | | |
 | 0x02 | FRAC0 | R/W | 0x00 | N_FRAC[7:0] | | | | | | | |
 | 0x03 | FRAC1 | R/W | 0x00 | N_FRAC[15:8] | | | | | | | |
-| 0x04 | LOOP_A | R/W | 0xB4 | R3_BYP | R1SEL[2] | R1SEL[1] | R1SEL[0] | ICP[3] | ICP[2] | ICP[1] | ICP[0] |
+| 0x04 | LOOP_A | R/W | 0x9B | R3_BYP | R1SEL[2] | R1SEL[1] | R1SEL[0] | ICP[3] | ICP[2] | ICP[1] | ICP[0] |
 | 0x05 | LOOP_B | R/W | 0x00 | - | - | CLAMP_DIS | PFD_DLY[1] | PFD_DLY[0] | CP_OFFSET[1] | CP_OFFSET[0] | DUAL |
 | 0x06 | GATE | R/W | 0x06 | - | - | - | - | - | GATE[2] | GATE[1] | GATE[0] |
 | 0x07 | TOL | R/W | 0x04 | TOL[7:0] | | | | | | | |
@@ -531,7 +539,7 @@ if it sets I2C_MODE.
 |---|---|---|
 | 7:0 | N_FRAC[7:0] (FRAC0), N_FRAC[15:8] (FRAC1) | Fractional part of N, N_FRAC / 65536. Writing FRAC1 commits |
 
-#### 6.6.4 LOOP_A (0x04), reset 0xB4
+#### 6.6.4 LOOP_A (0x04), reset 0x9B
 
 | bit | field | description |
 |---|---|---|
@@ -645,8 +653,9 @@ Pin mode: bits 3:1 = 0, 1, 0 (MON_EN only).
    DITHER = 1 or CP_OFFSET if spurs appear.
 5. **Choose the loop.** For integer-N, the preset for your f_pfd (6.3.3) is the low-jitter choice. For
    fractional-N, use a narrow loop: LOOP_A = 0x30 (ICP = 2.5 uA, R1 = 40 kOhm, R3 in the filter) gives about 340 kHz
-   at f_pfd = 25 MHz with 56 deg phase margin. `analog/sim/loop_model.py` gives the bandwidth and phase
-   margin of any setting; aim for 45 to 60 deg.
+   at f_pfd = 25 MHz with 56 deg phase margin and about 28 ps rms jitter. With DUAL (LOOP_A = 0x40, LOOP_B = 0x01)
+   the estimate drops to about 21 ps (5.3). `analog/sim/loop_model.py` gives the bandwidth and phase margin of any
+   setting; aim for 45 to 60 deg.
 6. **Choose the output dividers.** f_CHn = f_vco / 2^(K+1). Keep outputs that leave the chip at or below 50 MHz.
 7. **Choose the phases.** Delay in VCO periods = 2 * (PHASE mod 2^K) + HALF.
 
@@ -722,7 +731,7 @@ The device has **no crystal oscillator** and does not support a bare crystal:
 
 ![Tile layout](images/chip.png)
 
-*Figure 2. Layout of the 1x2 tile. The fast digital macro (bottom left, mirrored) and the analog macro (bottom
+*Figure 3. Layout of the 1x2 tile. The fast digital macro (bottom left, mirrored) and the analog macro (bottom
 right) sit side by side so that the up, dn and ckv connections are short and straight; the control logic fills the
 top.*
 
