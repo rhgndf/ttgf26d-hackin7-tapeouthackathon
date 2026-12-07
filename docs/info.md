@@ -586,14 +586,13 @@ The flow that builds the tile, which you can rerun:
 * The tile is hardened with the standard Tiny Tapeout flow. `src/config.json` places the two macros and keeps the
   timing-repair buffers small (no delay cells as buffers, fanout limit 16), which leaves enough room to route the
   tile with only one horizontal routing layer (Metal3) above the cells. The standard cells fill about 80 % of the
-  free area, so whether the tile routes well depends on how the placer arranges them: with the synthesis strategy
-  `AREA 1` the frequency counter and the register file end up next to each other and Metal3 is about 60 % used.
-  After an RTL change, check the Metal3 usage in the global-routing log
-  (`runs/wokwi/*-openroad-globalrouting/openroad-globalrouting.log`); above about 70 %, try another
-  `SYNTH_STRATEGY`. `src/project.sdc` adds the timing
-  exceptions: the lock evaluation samples FCNT 4 clk cycles after each update, and the I2C byte engine changes
-  state only on SCL edges, which are at least 13 clk cycles apart at clk = 50 MHz (1 MHz I2C), so those paths are
-  **multicycle paths**.
+  free area, so whether the tile routes well depends on how the placer arranges them. Routability-driven placement
+  (which spreads the cells in crowded regions) is switched off: at this fill level it only moves the congestion
+  around. With the synthesis strategy `AREA 1`, Metal3 is about 62 % used. After an RTL change, check the Metal3
+  usage in the global-routing log (`runs/wokwi/*-openroad-globalrouting/openroad-globalrouting.log`); above about
+  70 %, try another `SYNTH_STRATEGY`. `src/project.sdc` adds the timing exceptions: the lock evaluation samples
+  FCNT 4 clk cycles after each update, and the I2C byte engine changes state only on SCL edges, which are at least
+  13 clk cycles apart at clk = 50 MHz (1 MHz I2C), so those paths are **multicycle paths**.
 
 The tile hardens in about 3 to 5 minutes on a 4-core machine. The sign-off results
 (`runs/wokwi/final/metrics.json` and the Tiny Tapeout precheck):
@@ -603,9 +602,9 @@ The tile hardens in about 3 to 5 minutes on a 4-core machine. The sign-off resul
 | **DRC** (design rule check: Magic, and KLayout in the precheck) | clean |
 | **LVS** (layout versus schematic: the layout matches the netlist) | clean |
 | antenna check (long wires that collect charge during manufacturing) | clean |
-| standard cells | 1831 cells, 81 % of the area the macros leave free |
-| **setup slack** at clk = 50 MHz (time left before the next clock edge), register to register | +10.2 ns typical (25 C, 3.3 V), +1.0 ns slow (125 C, 3.0 V) |
-| **hold slack** (data must not change too soon after a clock edge) | at least +0.13 ns at every corner |
+| standard cells | 1801 cells, 81 % of the area the macros leave free |
+| **setup slack** at clk = 50 MHz (time left before the next clock edge), register to register | +10.4 ns typical (25 C, 3.3 V), +0.4 ns slow (125 C, 3.0 V) |
+| **hold slack** (data must not change too soon after a clock edge) | at least +0.03 ns at every corner |
 | power of the control logic | 6.0 mW typical (default switching activity) |
 
 The only timing warning is on an output pin: the I2C_MODE flag on uo_out[5] (a configuration bit, which only an I2C

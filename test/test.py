@@ -615,7 +615,10 @@ async def test_loop_settings(dut):
     await i2c.write_regs(R_LOOP_A, [PRESET[0], loop_b()])
     await wait_lock(dut, 600)
 
-    # UPDN_OUT: uo[5] / uo[6] = up / dn (static while forcing), then back to I2C_MODE / FCNT_VALID
+    # UPDN_OUT: uo[5] / uo[6] = up / dn (static while forcing), then back to I2C_MODE / FCNT_VALID.
+    # A narrow loop (12.5 uA, R1 40k) re-acquires slowly enough after FORCE_DN for wide up pulses;
+    # the wide preset 0 is back in lock within a microsecond, where the pulses are sub-ns.
+    await i2c.write_regs(R_LOOP_A, [loop_a(4, 3)])
     await i2c.write_regs(R_CLKCTRL, [CLK_MON_EN | CLK_UPDN_OUT])
     for cfg2, exp in ((CFG2_FORCE_UP | 0x01, (1, 0)), (CFG2_FORCE_DN | 0x01, (0, 1))):
         await i2c.write_regs(R_CFG2, [cfg2])

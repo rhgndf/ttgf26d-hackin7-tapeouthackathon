@@ -631,11 +631,14 @@ module hackin7_i2c_slave (
   wire b8 = (bitcnt == 4'd8);   // after the 8th data bit
   wire b9 = (bitcnt == 4'd9);   // after the ACK bit
 
-  // registered write strobe: high for one clk after the SCL fall that ends a data byte;
-  // ptr increments on the clock edge on which the register file takes wr_data (a flop
-  // drives the strobe, so the SCL filter is not in the timing path of the register file)
-  reg wr_pend;
-  assign wr_stb  = wr_pend;
+  // write strobe: wr_pend is high for one clk after the SCL fall that ends a data byte,
+  // and the strobe wr_q follows it one clk later (sh and ptr are stable for at least one
+  // SCL period). Two flops: the SCL filter is not in the timing path of the register file,
+  // and wr_q, whose loads are all in the register file, is placed there, so only the
+  // two-pin net wr_pend -> wr_q crosses the tile. ptr increments on the clock edge on which
+  // the register file takes wr_data.
+  reg wr_pend, wr_q;
+  assign wr_stb  = wr_q;
   assign wr_addr = ptr;
   assign wr_data = sh;
   assign rd_busy = (mode == M_RD);
@@ -662,9 +665,11 @@ module hackin7_i2c_slave (
       ptr     <= 5'd0;
       sda_oe  <= 1'b0;
       wr_pend <= 1'b0;
+      wr_q    <= 1'b0;
     end else begin
       wr_pend <= 1'b0;
-      if (wr_pend) ptr <= ptr + 5'd1;             // after the write of register[ptr]
+      wr_q    <= wr_pend;
+      if (wr_q) ptr <= ptr + 5'd1;                // after the write of register[ptr]
       if (start_c) begin
         mode   <= M_ADDR;
         sda_oe <= 1'b0;
@@ -696,7 +701,7 @@ module hackin7_i2c_slave (
                 sda_oe <= 1'b1;                     // ACK
                 ptr_ph <= 1'b0;
                 if (ptr_ph) ptr     <= sh[4:0];     // pointer byte
-                else        wr_pend <= 1'b1;        // data byte: write on the next clk
+                else        wr_pend <= 1'b1;        // data byte: write (wr_q) 2 clk later
               end
               default: sda_oe <= 1'b0;              // M_RD: release for master ACK/NACK
             endcase
