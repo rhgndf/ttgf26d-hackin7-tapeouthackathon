@@ -1,0 +1,53 @@
+{
+  "//": "Run: hard/pll_dig/harden.sh  (outputs are copied to macros/hackin7_pll_dig/)",
+  "DESIGN_NAME": "hackin7_pll_dig",
+  "VERILOG_FILES": [
+    "dir::../../src/pll_dig.v"
+  ],
+  "VERILOG_POWER_DEFINE": "USE_POWER_PINS",
+  "STD_CELL_LIBRARY": "gf180mcu_as_sc_mcu7t3v3",
+  "VDD_PIN": "VDD",
+  "GND_PIN": "VSS",
+  "VDD_PIN_VOLTAGE": 3.3,
+  "CLOCK_PORT": "ckv",
+  "CLOCK_PERIOD": 1.4,
+  "PNR_SDC_FILE": "dir::../../src/pll_dig.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../../src/pll_dig.sdc",
+  "RSZ_DONT_TOUCH_RX": "u_pfd_.*",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    204.0,
+    185.0
+  ],
+  "PL_TARGET_DENSITY_PCT": 68,
+  "FP_PIN_ORDER_CFG": "dir::pin_order.cfg",
+  "FP_IO_HLAYER": "Metal3",
+  "FP_IO_VLAYER": "Metal2",
+  "RT_MAX_LAYER": "Metal3",
+  "PDN_MULTILAYER": true,
+  "PDN_VERTICAL_LAYER": "Metal2",
+  "PDN_VWIDTH": 1.4,
+  "PDN_VSPACING": 0.84,
+  "PDN_VPITCH": 50.4,
+  "PDN_VOFFSET": 20.44,
+  "PDN_HORIZONTAL_LAYER": "Metal3",
+  "PDN_HWIDTH": 1.6,
+  "PDN_HSPACING": 1.76,
+  "PDN_HPITCH": 47.04,
+  "PDN_HOFFSET": 8.0,
+  "RUN_CTS": true,
+  "GRT_ALLOW_CONGESTION": true,
+  "RUN_KLAYOUT_XOR": false,
+  "RUN_LINTER": true,
+  "LINTER_DEFINES": [
+    "USE_POWER_PINS"
+  ],
+  "MAGIC_DEF_LABELS": false,
+  "MAGIC_WRITE_LEF_PINONLY": true,
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 2,
+  "RIGHT_MARGIN_MULT": 2
+}

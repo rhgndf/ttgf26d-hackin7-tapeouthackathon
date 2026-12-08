@@ -1,0 +1,266 @@
+VERSION 5.7 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+MACRO hackin7_pll_analog
+  CLASS BLOCK ;
+  FOREIGN hackin7_pll_analog ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 124.320 BY 152.880 ;
+  SYMMETRY X Y ;
+  PIN band0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 3.500 1.000 3.780 ;
+    END
+  END band0
+  PIN band1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 5.180 1.000 5.460 ;
+    END
+  END band1
+  PIN pll_en
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 23.660 1.000 23.940 ;
+    END
+  END pll_en
+  PIN clamp_dis
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 30.380 1.000 30.660 ;
+    END
+  END clamp_dis
+  PIN up
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 32.060 1.000 32.340 ;
+    END
+  END up
+  PIN dn
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 33.740 1.000 34.020 ;
+    END
+  END dn
+  PIN cpoff0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 34.860 1.000 35.140 ;
+    END
+  END cpoff0
+  PIN cpoff1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 37.660 1.000 37.940 ;
+    END
+  END cpoff1
+  PIN icp3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 38.780 1.000 39.060 ;
+    END
+  END icp3
+  PIN icp0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 40.460 1.000 40.740 ;
+    END
+  END icp0
+  PIN icp1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 42.140 1.000 42.420 ;
+    END
+  END icp1
+  PIN icp2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 44.940 1.000 45.220 ;
+    END
+  END icp2
+  PIN rs0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 46.060 1.000 46.340 ;
+    END
+  END rs0
+  PIN rs1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 47.740 1.000 48.020 ;
+    END
+  END rs1
+  PIN rs2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 49.420 1.000 49.700 ;
+    END
+  END rs2
+  PIN rs3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 52.220 1.000 52.500 ;
+    END
+  END rs3
+  PIN rs4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 53.340 1.000 53.620 ;
+    END
+  END rs4
+  PIN rs5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 54.460 1.000 54.740 ;
+    END
+  END rs5
+  PIN r3byp
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 56.140 1.000 56.420 ;
+    END
+  END r3byp
+  PIN dual
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 59.500 1.000 59.780 ;
+    END
+  END dual
+  PIN ckv
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 63.980 1.000 64.260 ;
+    END
+  END ckv
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 6.680 124.320 7.880 ;
+        RECT 0.000 21.240 124.320 22.440 ;
+        RECT 0.000 35.800 124.320 37.000 ;
+        RECT 0.000 50.360 124.320 51.560 ;
+        RECT 0.000 64.920 124.320 66.120 ;
+        RECT 0.000 79.480 124.320 80.680 ;
+    END
+  END vdd
+  PIN vss
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER Metal3 ;
+        RECT 0.000 0.000 124.320 0.600 ;
+        RECT 0.000 13.960 124.320 15.160 ;
+        RECT 0.000 28.520 124.320 29.720 ;
+        RECT 0.000 43.080 124.320 44.280 ;
+        RECT 0.000 57.640 124.320 58.840 ;
+        RECT 0.000 72.200 124.320 73.400 ;
+    END
+  END vss
+  OBS
+    LAYER Metal1 ;
+      RECT 0.000 0.000 124.320 152.880 ;
+    LAYER Metal2 ;
+      RECT 0.000 0.000 124.320 152.880 ;
+    LAYER Metal3 ;
+      RECT 0.000 0.900 124.320 3.200 ;
+      RECT 1.300 3.200 124.320 4.080 ;
+      RECT 0.000 4.080 124.320 4.880 ;
+      RECT 1.300 4.880 124.320 5.760 ;
+      RECT 0.000 5.760 124.320 6.380 ;
+      RECT 0.000 8.180 124.320 13.660 ;
+      RECT 0.000 15.460 124.320 20.940 ;
+      RECT 0.000 22.740 124.320 23.360 ;
+      RECT 1.300 23.360 124.320 24.240 ;
+      RECT 0.000 24.240 124.320 28.220 ;
+      RECT 0.000 30.020 124.320 30.080 ;
+      RECT 1.300 30.080 124.320 30.960 ;
+      RECT 0.000 30.960 124.320 31.760 ;
+      RECT 1.300 31.760 124.320 32.640 ;
+      RECT 0.000 32.640 124.320 33.440 ;
+      RECT 1.300 33.440 124.320 34.320 ;
+      RECT 0.000 34.320 124.320 34.560 ;
+      RECT 1.300 34.560 124.320 35.440 ;
+      RECT 0.000 35.440 124.320 35.500 ;
+      RECT 0.000 37.300 124.320 37.360 ;
+      RECT 1.300 37.360 124.320 38.240 ;
+      RECT 0.000 38.240 124.320 38.480 ;
+      RECT 1.300 38.480 124.320 39.360 ;
+      RECT 0.000 39.360 124.320 40.160 ;
+      RECT 1.300 40.160 124.320 41.040 ;
+      RECT 0.000 41.040 124.320 41.840 ;
+      RECT 1.300 41.840 124.320 42.720 ;
+      RECT 0.000 42.720 124.320 42.780 ;
+      RECT 0.000 44.580 124.320 44.640 ;
+      RECT 1.300 44.640 124.320 45.520 ;
+      RECT 0.000 45.520 124.320 45.760 ;
+      RECT 1.300 45.760 124.320 46.640 ;
+      RECT 0.000 46.640 124.320 47.440 ;
+      RECT 1.300 47.440 124.320 48.320 ;
+      RECT 0.000 48.320 124.320 49.120 ;
+      RECT 1.300 49.120 124.320 50.000 ;
+      RECT 0.000 50.000 124.320 50.060 ;
+      RECT 0.000 51.860 124.320 51.920 ;
+      RECT 1.300 51.920 124.320 52.800 ;
+      RECT 0.000 52.800 124.320 53.040 ;
+      RECT 1.300 53.040 124.320 53.920 ;
+      RECT 0.000 53.920 124.320 54.160 ;
+      RECT 1.300 54.160 124.320 55.040 ;
+      RECT 0.000 55.040 124.320 55.840 ;
+      RECT 1.300 55.840 124.320 56.720 ;
+      RECT 0.000 56.720 124.320 57.340 ;
+      RECT 0.000 59.140 124.320 59.200 ;
+      RECT 1.300 59.200 124.320 60.080 ;
+      RECT 0.000 60.080 124.320 63.680 ;
+      RECT 1.300 63.680 124.320 64.560 ;
+      RECT 0.000 64.560 124.320 64.620 ;
+      RECT 0.000 66.420 124.320 71.900 ;
+      RECT 0.000 73.700 124.320 79.180 ;
+      RECT 0.000 80.980 124.320 152.880 ;
+  END
+END hackin7_pll_analog
+END LIBRARY

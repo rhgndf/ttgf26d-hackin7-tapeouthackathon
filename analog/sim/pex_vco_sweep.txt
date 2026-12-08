@@ -1,0 +1,48 @@
+typical   27C 3.3V band=0 VDD-vc=1.20  f_vco=  296.6 MHz  ckv= 148.3 MHz (x2 1.000)
+typical   27C 3.3V band=0 VDD-vc=1.50  f_vco=  565.1 MHz  ckv= 282.5 MHz (x2 1.000)
+typical   27C 3.3V band=0 VDD-vc=1.80  f_vco=  813.9 MHz  ckv= 406.9 MHz (x2 1.000)
+typical   27C 3.3V band=0 VDD-vc=2.10  f_vco= 1033.3 MHz  ckv= 516.5 MHz (x2 1.000)
+typical   27C 3.3V band=0 VDD-vc=2.40  f_vco= 1220.6 MHz  ckv= 610.2 MHz (x2 1.000)
+typical   27C 3.3V band=0 VDD-vc=2.70  f_vco= 1379.7 MHz  ckv= 690.0 MHz (x2 1.000)
+typical   27C 3.3V band=0 VDD-vc=3.00  f_vco= 1533.9 MHz  ckv= 761.6 MHz (x2 0.993)
+typical   27C 3.3V band=0 VDD-vc=3.20  no oscillation 
+typical   27C 3.3V band=1 VDD-vc=1.20  no oscillation 
+typical   27C 3.3V band=1 VDD-vc=1.50  f_vco=  453.6 MHz  ckv= 226.8 MHz (x2 1.000)
+typical   27C 3.3V band=1 VDD-vc=1.80  f_vco=  665.3 MHz  ckv= 332.6 MHz (x2 1.000)
+typical   27C 3.3V band=1 VDD-vc=2.10  f_vco=  854.8 MHz  ckv= 427.4 MHz (x2 1.000)
+typical   27C 3.3V band=1 VDD-vc=2.40  f_vco= 1018.7 MHz  ckv= 509.4 MHz (x2 1.000)
+typical   27C 3.3V band=1 VDD-vc=2.70  f_vco= 1162.3 MHz  ckv= 580.2 MHz (x2 0.998)
+typical   27C 3.3V band=1 VDD-vc=3.00  f_vco= 1289.9 MHz  ckv= 644.9 MHz (x2 1.000)  ramped
+typical   27C 3.3V band=1 VDD-vc=3.20  f_vco= 1363.9 MHz  ckv= 682.0 MHz (x2 1.000)  ramped
+typical   27C 3.3V band=2 VDD-vc=1.20  no oscillation 
+typical   27C 3.3V band=2 VDD-vc=1.50  f_vco=  375.2 MHz  ckv= 187.6 MHz (x2 1.000)
+typical   27C 3.3V band=2 VDD-vc=1.80  f_vco=  555.0 MHz  ckv= 277.6 MHz (x2 1.000)
+typical   27C 3.3V band=2 VDD-vc=2.10  f_vco=  717.9 MHz  ckv= 359.0 MHz (x2 1.000)
+typical   27C 3.3V band=2 VDD-vc=2.40  f_vco=  861.0 MHz  ckv= 430.1 MHz (x2 0.999)
+typical   27C 3.3V band=2 VDD-vc=2.70  f_vco= 1003.2 MHz  ckv= 493.0 MHz (x2 0.983)
+typical   27C 3.3V band=2 VDD-vc=3.00  f_vco= 1099.5 MHz  ckv= 549.9 MHz (x2 1.000)  ramped
+typical   27C 3.3V band=2 VDD-vc=3.20  f_vco= 1158.8 MHz  ckv= 579.3 MHz (x2 1.000)  ramped
+typical   27C 3.3V band=3 VDD-vc=1.20  no oscillation 
+typical   27C 3.3V band=3 VDD-vc=1.50  f_vco=  320.6 MHz  ckv= 160.2 MHz (x2 0.999)
+typical   27C 3.3V band=3 VDD-vc=1.80  f_vco=  476.8 MHz  ckv= 238.4 MHz (x2 1.000)
+typical   27C 3.3V band=3 VDD-vc=2.10  f_vco=  619.1 MHz  ckv= 309.6 MHz (x2 1.000)
+typical   27C 3.3V band=3 VDD-vc=2.40  f_vco=  752.7 MHz  ckv= 372.2 MHz (x2 0.989)
+typical   27C 3.3V band=3 VDD-vc=2.70  f_vco=  873.6 MHz  ckv= 427.9 MHz (x2 0.980)
+typical   27C 3.3V band=3 VDD-vc=3.00  f_vco=  957.7 MHz  ckv= 478.8 MHz (x2 1.000)  ramped
+typical   27C 3.3V band=3 VDD-vc=3.20  f_vco= 1005.5 MHz  ckv= 502.8 MHz (x2 1.000)  ramped
+ss       125C 3.0V band=0 VDD-vc=1.50  f_vco=  368.4 MHz  ckv= 184.2 MHz (x2 1.000)
+ss       125C 3.0V band=0 VDD-vc=1.80  f_vco=  541.4 MHz  ckv= 270.6 MHz (x2 1.000)
+ss       125C 3.0V band=1 VDD-vc=1.50  no oscillation 
+ss       125C 3.0V band=1 VDD-vc=1.80  f_vco=  449.2 MHz  ckv= 224.5 MHz (x2 1.000)
+ss       125C 3.0V band=2 VDD-vc=1.50  no oscillation 
+ss       125C 3.0V band=2 VDD-vc=1.80  f_vco=  379.5 MHz  ckv= 189.6 MHz (x2 0.999)
+ss       125C 3.0V band=3 VDD-vc=1.50  no oscillation 
+ss       125C 3.0V band=3 VDD-vc=1.80  f_vco=  329.1 MHz  ckv= 164.5 MHz (x2 1.000)
+ff       -40C 3.6V band=0 VDD-vc=1.50  f_vco=  890.6 MHz  ckv= 445.4 MHz (x2 1.000)
+ff       -40C 3.6V band=0 VDD-vc=1.80  f_vco= 1224.3 MHz  ckv= 612.1 MHz (x2 1.000)
+ff       -40C 3.6V band=1 VDD-vc=1.50  f_vco=  709.1 MHz  ckv= 354.5 MHz (x2 1.000)
+ff       -40C 3.6V band=1 VDD-vc=1.80  f_vco=  990.1 MHz  ckv= 495.0 MHz (x2 1.000)
+ff       -40C 3.6V band=2 VDD-vc=1.50  f_vco=  582.1 MHz  ckv= 291.1 MHz (x2 1.000)
+ff       -40C 3.6V band=2 VDD-vc=1.80  f_vco=  818.3 MHz  ckv= 409.2 MHz (x2 1.000)
+ff       -40C 3.6V band=3 VDD-vc=1.50  f_vco=  493.9 MHz  ckv= 247.0 MHz (x2 1.000)
+ff       -40C 3.6V band=3 VDD-vc=1.80  f_vco=  697.5 MHz  ckv= 348.7 MHz (x2 1.000)

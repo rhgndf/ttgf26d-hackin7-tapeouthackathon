@@ -1,0 +1,5 @@
+# xschemrc for the PLL analog macro: PDK settings + this directory
+if {![info exists env(PDK_ROOT)] || $env(PDK_ROOT) eq {}} { set env(PDK_ROOT) $env(HOME)/pdk }
+source $env(PDK_ROOT)/gf180mcuD/libs.tech/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]
+set netlist_dir [file dirname [info script]]/../spice/xschem

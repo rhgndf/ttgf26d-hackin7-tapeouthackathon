@@ -1,0 +1,9 @@
+* PFD built from gf180mcu_as_sc_mcu7t3v3 cells (same structure as pll_pfd in src/pll_dig.v)
+* rstn = NAND(up, dn) delayed by two buffers (~250 ps reset pulse: no dead zone)
+.subckt pll_pfd vdd vss ref fb up dn
+XFU vdd vdd vss vss ref up rstn vdd vdd gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+XFD vdd vdd vss vss fb dn rstn vdd vdd gf180mcu_as_sc_mcu7t3v3__dfsrtp_2
+XN vdd vdd vss vss r0 dn up gf180mcu_as_sc_mcu7t3v3__nand2_2
+XB1 vdd vdd vss vss r0 r1 gf180mcu_as_sc_mcu7t3v3__buff_2
+XB2 vdd vdd vss vss r1 rstn gf180mcu_as_sc_mcu7t3v3__buff_2
+.ends

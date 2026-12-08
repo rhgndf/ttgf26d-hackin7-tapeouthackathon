@@ -1,0 +1,18 @@
+# RAMP=1 NPROC=2 tb_pex_vco.py '[["ff",-40,3.6],["ss",125,3.0]]' '[1,2,3]' '[2.7,2.8]'
+# Post-layout VCO with the control voltage ramped from Vsg = 1.6 V to the target in 8 ns (as the
+# loop moves it). All bands oscillate up to Vsg = 2.8 V: the "no oscillation" points at high Vsg in
+# pex_vco_sweep.txt / pex_force_sweep.txt come from starting the 4-stage differential ring from
+# its DC operating point at that Vsg (a latched state), which cannot happen on chip because
+# PLL_EN = 0 resets the loop filter to VDD (Vsg = 0) and Vsg only ever ramps up from there.
+ff       -40C 3.6V band=1 VDD-vc=2.70  f_vco= 1600.4 MHz  ckv= 800.0 MHz (x2 1.000)
+ff       -40C 3.6V band=1 VDD-vc=2.80  f_vco= 1652.7 MHz  ckv= 826.2 MHz (x2 1.000)
+ff       -40C 3.6V band=2 VDD-vc=2.70  f_vco= 1339.2 MHz  ckv= 669.6 MHz (x2 1.000)
+ff       -40C 3.6V band=2 VDD-vc=2.80  f_vco= 1385.1 MHz  ckv= 692.5 MHz (x2 1.000)
+ff       -40C 3.6V band=3 VDD-vc=2.70  f_vco= 1147.7 MHz  ckv= 573.9 MHz (x2 1.000)
+ff       -40C 3.6V band=3 VDD-vc=2.80  f_vco= 1188.2 MHz  ckv= 594.1 MHz (x2 1.000)
+ss       125C 3.0V band=1 VDD-vc=2.70  f_vco=  817.8 MHz  ckv= 408.8 MHz (x2 1.000)
+ss       125C 3.0V band=1 VDD-vc=2.80  f_vco=  858.5 MHz  ckv= 429.4 MHz (x2 1.000)
+ss       125C 3.0V band=2 VDD-vc=2.70  f_vco=  701.7 MHz  ckv= 350.9 MHz (x2 1.000)
+ss       125C 3.0V band=2 VDD-vc=2.80  f_vco=  736.8 MHz  ckv= 368.4 MHz (x2 1.000)
+ss       125C 3.0V band=3 VDD-vc=2.70  f_vco=  614.3 MHz  ckv= 307.0 MHz (x2 1.000)
+ss       125C 3.0V band=3 VDD-vc=2.80  f_vco=  647.2 MHz  ckv= 323.3 MHz (x2 0.999)

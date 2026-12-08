@@ -1,0 +1,21 @@
+# Standalone unit test of hackin7_pll_dig (src/pll_dig.v) (ideal ckv clock).
+#   make -f Makefile.pll_dig
+# Results: results_pll_dig.xml (check with: python -m cocotb_tools.check_results results_pll_dig.xml)
+#
+# src/pll_dig.v is compiled without SIM, so the PFD is built from the same standard cells
+# as in silicon (gf180mcu_as_sc_mcu7t3v3_cells.v, generated from the liberty file by
+# gen_cell_models.py, with their delays) and test_pfd / test_force exercise those gates.
+
+SIM ?= icarus
+TOPLEVEL_LANG ?= verilog
+SRC_DIR = $(PWD)/../src
+
+SIM_BUILD        = sim_build/pll_dig
+VERILOG_SOURCES += $(PWD)/gf180mcu_as_sc_mcu7t3v3_cells.v $(SRC_DIR)/pll_dig.v
+
+TOPLEVEL = hackin7_pll_dig
+COCOTB_TEST_MODULES = test_pll_dig
+
+export COCOTB_RESULTS_FILE = results_pll_dig.xml
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

@@ -11,3 +11,20 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+test/results_pll_dig.xml
+# analog simulation / layout scratch outputs
+analog/sim/*.dat
+analog/sim/tmp*.sp
+analog/sim/w_*.png
+analog/sim/log_*.txt
+analog/sim/__pycache__/
+analog/layout/__pycache__/
+analog/layout/build/
+*.ext
+*.lyrdb
+analog/**/*_drc.xml
+__pycache__/
+analog/sim/pll_analog_pex_ports.spice
+
+# local copy of tt-support-tools used for hardening
+/tt/
